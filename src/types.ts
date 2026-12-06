@@ -122,8 +122,11 @@ export type SplitType =
 
 // 'TRANSFER' is the legacy catch-all bank/Venmo value; Venmo and Zelle are now
 // their own instruments so the settle flow can hand the payer into those apps.
+// 'TRADE' is how a debt was settled without money (a favor, an item, covering
+// something else); it is offered when recording a payment, never as the way
+// an expense was paid for.
 export type PaymentInstrument =
-  'CASH' | 'CREDIT' | 'DEBIT' | 'TRANSFER' | 'VENMO' | 'ZELLE' | 'OTHER';
+  'CASH' | 'CREDIT' | 'DEBIT' | 'TRANSFER' | 'VENMO' | 'ZELLE' | 'TRADE' | 'OTHER';
 
 export type MismatchType =
   | 'NO_MISMATCH'

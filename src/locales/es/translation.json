@@ -760,6 +760,7 @@
     "TRANSFER": "Transferencia bancaria",
     "VENMO": "Venmo",
     "ZELLE": "Zelle",
+    "TRADE": "Trueque o favor",
     "OTHER": "Otro",
     "short": {
       "CASH": "Efectivo",
@@ -768,6 +769,7 @@
       "TRANSFER": "Banco",
       "VENMO": "Venmo",
       "ZELLE": "Zelle",
+      "TRADE": "Trueque",
       "OTHER": "Otro"
     }
   },
@@ -1113,7 +1115,14 @@
     "openItems_other": "{{count}} elementos abiertos",
     "reminderSentShort": "Recordatorio enviado",
     "sendReminder": "Enviar recordatorio",
+    "markPaidBack": "Marcar como devuelto",
     "privacyNote": "Los recordatorios llegan como un correo amable y sin presión desde tartcherry@haveanothercherry.com. Por privacidad, el correo nunca incluye importes ni nombres de gastos: solo dice que hay un saldo abierto esperando en la app."
+  },
+  "paidBack": {
+    "title": "{{name}} ya te pagó",
+    "body": "Se registran {{amount}} como recibidos y se saldan todos los elementos abiertos con {{name}}. Un pago que ya anotó se confirma, no se cuenta dos veces.",
+    "amountLabel": "Importe devuelto",
+    "nothing": "Aquí ya no te deben nada."
   },
   "align": {
     "fallbackHigh": "Parece que los números que cada uno tenía en mente están bastante lejos. Eso suele significar que aún no han tenido la conversación completa. Quizá empieza con: \"¿Qué división te parece justa y qué querrías que supiera de tu situación?\"",
@@ -1265,6 +1274,8 @@
     "pending": "Tu pago está pendiente de confirmación.",
     "receiptConfirmed": "Recepción confirmada",
     "receiptConfirmedBody": "El pago se ha confirmado.",
+    "paidBack": "Marcado como devuelto",
+    "paidBackBody": "Se registraron {{amount}} de {{name}} como recibidos.",
     "paymentRemoved": "Pago eliminado",
     "paymentRemovedBody": "El registro del pago se eliminó y el saldo se actualizó."
   },

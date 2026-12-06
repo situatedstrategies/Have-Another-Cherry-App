@@ -57,6 +57,7 @@ import InsightsSection from './components/InsightsSection';
 import MonthAheadCard from './components/MonthAheadCard';
 import CarryingCard from './components/CarryingCard';
 import OwedBreakdownModal from './components/OwedBreakdownModal';
+import PaidBackModal from './components/PaidBackModal';
 import { ToastContainer, ToastMessage } from './components/Toast';
 
 // The chart pulls in recharts (about 240 KB gzipped), which only the signed-in
@@ -148,6 +149,8 @@ export default function SignedInApp() {
   // The one error dialog, set from any failure point.
   const [supportError, setSupportError] = useState<SupportError | null>(null);
   const [owedModal, setOwedModal] = useState<null | 'you_owe' | 'owed_to_you'>(null);
+  // The member being marked as having paid everything back, if any.
+  const [paidBackUid, setPaidBackUid] = useState<string | null>(null);
   // Titles the person said "Not this one" to on the recurring card, per device.
   const [dismissedRecurring, setDismissedRecurring] = useState<string[]>([]);
   const dismissRecurring = (title: string) => {
@@ -422,18 +425,22 @@ export default function SignedInApp() {
     },
   });
 
-  const { handleSettleUpProposal, handleConfirmSettleReceipt, handleVoidSettlement } =
-    useSettlements({
-      activeUser,
-      group,
-      expenses,
-      selectedExpense,
-      setShowSettleModal,
-      syncExpenseUpdate,
-      notifyLedgerEvent,
-      addToast,
-      setSupportError,
-    });
+  const {
+    handleSettleUpProposal,
+    handleConfirmSettleReceipt,
+    handleVoidSettlement,
+    handleMarkPaidBack,
+  } = useSettlements({
+    activeUser,
+    group,
+    expenses,
+    selectedExpense,
+    setShowSettleModal,
+    syncExpenseUpdate,
+    notifyLedgerEvent,
+    addToast,
+    setSupportError,
+  });
 
   // Keep the selected expense current as background data changes.
   useEffect(() => {
@@ -1174,8 +1181,26 @@ export default function SignedInApp() {
           isPlus={isPlus}
           onSelectExpense={(exp) => setSelectedExpense(exp)}
           onCherryPlus={() => setShowCherryPlus(true)}
+          onMarkPaidBack={(uid) => {
+            setOwedModal(null);
+            setPaidBackUid(uid);
+          }}
           onToast={addToast}
           onClose={() => setOwedModal(null)}
+        />
+      )}
+
+      {paidBackUid && (
+        <PaidBackModal
+          debtorId={paidBackUid}
+          expenses={statsVisibleExpenses}
+          group={group}
+          activeUser={activeUser}
+          onClose={() => setPaidBackUid(null)}
+          onSubmit={async (uid, instrument, label, date) => {
+            setPaidBackUid(null);
+            await handleMarkPaidBack(uid, instrument, label, date);
+          }}
         />
       )}
 

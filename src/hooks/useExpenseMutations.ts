@@ -272,7 +272,9 @@ export function useExpenseMutations({
     }
   };
 
-  const syncExpenseUpdate = async (updatedExpense: Expense) => {
+  // `select: false` saves without opening the expense: for a change made from a
+  // list (marking a whole balance as paid back), not from the expense itself.
+  const syncExpenseUpdate = async (updatedExpense: Expense, opts?: { select?: boolean }) => {
     if (!group) return;
     const groupId = group.id;
     // Merge, do not replace: a stale snapshot must not drop a settlement or
@@ -288,7 +290,7 @@ export function useExpenseMutations({
       }
       return updated;
     });
-    setSelectedExpense(merged);
+    if (opts?.select !== false) setSelectedExpense(merged);
     await broadcastToMembers('UPSERT', merged);
   };
 

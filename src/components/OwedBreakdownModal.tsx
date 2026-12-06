@@ -23,6 +23,8 @@ interface OwedBreakdownModalProps {
   isPlus: boolean;
   onSelectExpense: (expense: Expense) => void;
   onCherryPlus: () => void;
+  /** Owed-to-you only: record that this member paid everything back. */
+  onMarkPaidBack?: (debtorUid: string) => void;
   onToast: (title: string, message: string, type: 'info' | 'success' | 'error') => void;
   onClose: () => void;
 }
@@ -37,6 +39,7 @@ export default function OwedBreakdownModal({
   isPlus,
   onSelectExpense,
   onCherryPlus,
+  onMarkPaidBack,
   onToast,
   onClose,
 }: OwedBreakdownModalProps) {
@@ -218,6 +221,18 @@ export default function OwedBreakdownModal({
                   </button>
                 ))}
               </div>
+              {/* The one owed can close the balance themselves: the money (or
+                  the favor) reached them, so there is nobody left to confirm. */}
+              {mode === 'owed_to_you' && onMarkPaidBack && (
+                <div className="px-4 py-3 border-t border-natural-border bg-natural-bg/60">
+                  <button
+                    onClick={() => onMarkPaidBack(person.uid)}
+                    className="btn-secondary w-full text-natural-primary hover:text-natural-primary-ink"
+                  >
+                    <Check className="h-4 w-4" /> {t('owed.markPaidBack')}
+                  </button>
+                </div>
+              )}
             </div>
           ))
         )}

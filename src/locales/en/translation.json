@@ -760,6 +760,7 @@
     "TRANSFER": "Bank transfer",
     "VENMO": "Venmo",
     "ZELLE": "Zelle",
+    "TRADE": "Trade or favor",
     "OTHER": "Other",
     "short": {
       "CASH": "Cash",
@@ -768,6 +769,7 @@
       "TRANSFER": "Bank",
       "VENMO": "Venmo",
       "ZELLE": "Zelle",
+      "TRADE": "Trade",
       "OTHER": "Other"
     }
   },
@@ -1113,7 +1115,14 @@
     "openItems_other": "{{count}} open items",
     "reminderSentShort": "Reminder sent",
     "sendReminder": "Send reminder",
+    "markPaidBack": "Mark as paid back",
     "privacyNote": "Reminders arrive as a kind, no-pressure email from tartcherry@haveanothercherry.com. For privacy, the email never includes amounts or expense names: it just says an open balance is waiting in the app."
+  },
+  "paidBack": {
+    "title": "{{name}} paid you back",
+    "body": "This records {{amount}} as received and settles every open item with {{name}}. A payment they already logged is confirmed, not counted twice.",
+    "amountLabel": "Amount paid back",
+    "nothing": "Nothing is owed to you here anymore."
   },
   "align": {
     "fallbackHigh": "It looks like the numbers you each had in mind are pretty far apart. That usually just means you haven't had the full conversation yet. Maybe start with: \"What does a fair split feel like to you, and what would you want me to know about your situation?\"",
@@ -1265,6 +1274,8 @@
     "pending": "Your payment is pending confirmation.",
     "receiptConfirmed": "Receipt confirmed",
     "receiptConfirmedBody": "The payment has been confirmed.",
+    "paidBack": "Marked as paid back",
+    "paidBackBody": "{{amount}} from {{name}} was recorded as received.",
     "paymentRemoved": "Payment removed",
     "paymentRemovedBody": "The payment entry was removed and the balance updated."
   },

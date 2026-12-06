@@ -8,7 +8,7 @@ export const getInstrumentClass = (
   if (!instrument) return null;
   if (['CASH', 'DEBIT', 'TRANSFER', 'VENMO', 'ZELLE'].includes(instrument)) return 'IMMEDIATE';
   if (instrument === 'CREDIT') return 'DEFERRED';
-  return null; // OTHER
+  return null; // OTHER, TRADE
 };
 
 const classifyMismatch = (

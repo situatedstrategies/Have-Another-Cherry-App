@@ -13,6 +13,13 @@ export const PAYMENT_INSTRUMENTS: PaymentInstrument[] = [
   'OTHER',
 ];
 
+/** How a debt can be settled: every way to pay, plus a trade or favor. */
+export const SETTLEMENT_INSTRUMENTS: PaymentInstrument[] = [
+  ...PAYMENT_INSTRUMENTS.filter((i) => i !== 'OTHER'),
+  'TRADE',
+  'OTHER',
+];
+
 /** "Bank Transfer", or the stored code when it is not one we know. */
 export function instrumentLabel(code: string | undefined | null): string {
   if (!code) return '';
