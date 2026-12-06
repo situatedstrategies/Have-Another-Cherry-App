@@ -9,6 +9,7 @@ import {
   isDarkCherry,
   getDarkCherryRemaining,
 } from '../lib/money';
+import { markPaidBack } from '../lib/paidBack';
 import { todayLocal } from '../lib/recurring';
 import { CHERRY_ERRORS } from '../lib/errors';
 import type { Dispatch, SetStateAction } from 'react';
@@ -37,7 +38,7 @@ export function useSettlements({
   expenses: Expense[];
   selectedExpense: Expense | null;
   setShowSettleModal: Setter<boolean>;
-  syncExpenseUpdate: (updatedExpense: Expense) => Promise<void>;
+  syncExpenseUpdate: (updatedExpense: Expense, opts?: { select?: boolean }) => Promise<void>;
   notifyLedgerEvent: (kind: LedgerEventKind, id?: string) => void;
   addToast: AddToast;
   setSupportError: Setter<SupportError | null>;
@@ -237,5 +238,71 @@ export function useSettlements({
     }
   };
 
-  return { handleSettleUpProposal, handleConfirmSettleReceipt, handleVoidSettlement };
+  // The one who is owed marks everything a member owes them as paid back:
+  // one confirmed payment per open expense, since payments stay attached to
+  // what they cleared. Returns whether it saved, so the modal can close.
+  const handleMarkPaidBack = async (
+    debtorId: string,
+    instrumentType: import('../types').PaymentInstrument,
+    label: string,
+    paymentDate?: string
+  ): Promise<boolean> => {
+    if (!group || !activeUser) return false;
+    const members = getFullMembers(group);
+    if (!members.some((m) => m.uid === debtorId)) return false;
+
+    const result = markPaidBack(expenses, {
+      creditor: activeUser,
+      debtor: debtorId,
+      instrumentType,
+      label: label || undefined,
+      paymentDate: paymentDate || todayLocal(),
+      timestamp: new Date().toISOString(),
+      newId: () => crypto.randomUUID(),
+    });
+    if (result.expenses.length === 0) return false;
+
+    try {
+      for (const updated of result.expenses) await syncExpenseUpdate(updated, { select: false });
+      // Toast only after the writes, as for a single payment.
+      addToast(
+        t('settleHook.paidBack'),
+        t('settleHook.paidBackBody', {
+          amount: formatCurrency(result.total),
+          name: members.find((m) => m.uid === debtorId)?.name || t('common.someone'),
+        }),
+        'success'
+      );
+      notifyLedgerEvent('payment_logged');
+
+      for (const s of result.added) {
+        if (s.mismatchType === 'NOT_CLASSIFIABLE' || s.mismatchType === 'NO_MISMATCH') continue;
+        await setDoc(doc(db, 'group_mismatches', group.id, 'events', s.id), {
+          expenseId: s.expenseId,
+          settlementId: s.id,
+          mismatchType: s.mismatchType,
+          paidBy: s.paidBy,
+          receivedBy: s.receivedBy,
+          amount: s.amount,
+          timestamp: s.timestamp,
+        }).catch((e) => console.error('Data write failed', e));
+      }
+      return true;
+    } catch (e: any) {
+      console.error('Mark paid back failed', e);
+      setSupportError({
+        error: CHERRY_ERRORS.settlementSave,
+        screen: 'Mark as paid back',
+        detail: String(e?.message || e),
+      });
+      return false;
+    }
+  };
+
+  return {
+    handleSettleUpProposal,
+    handleConfirmSettleReceipt,
+    handleVoidSettlement,
+    handleMarkPaidBack,
+  };
 }

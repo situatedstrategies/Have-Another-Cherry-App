@@ -14,7 +14,7 @@ import { venmoTarget, zelleTarget } from '../lib/paymentLinks';
 import Modal from './Modal';
 import { labelClass } from '../lib/ui';
 import { formatCurrency } from '../lib/format';
-import { PAYMENT_INSTRUMENTS, instrumentLabel } from '../lib/instruments';
+import { SETTLEMENT_INSTRUMENTS, instrumentLabel } from '../lib/instruments';
 
 interface SettleUpModalProps {
   expense: Expense;
@@ -117,7 +117,7 @@ export default function SettleUpModal({
     onSubmit(paymentMethod, amount, notes.trim(), selectedDebtor, paymentDate);
   };
 
-  const methods: { label: string; value: PaymentInstrument }[] = PAYMENT_INSTRUMENTS.map(
+  const methods: { label: string; value: PaymentInstrument }[] = SETTLEMENT_INSTRUMENTS.map(
     (value) => ({ label: instrumentLabel(value), value })
   );
 
