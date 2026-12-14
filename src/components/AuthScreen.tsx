@@ -544,6 +544,13 @@ export default function AuthScreen() {
               <p className="font-mono text-xs leading-relaxed text-natural-accent">
                 {t('auth.categoryLine')}
               </p>
+              {/* The marketing hero's one sentence (owner, December 14th 2026:
+                  the hero holds one screen, so the two notes left it and this
+                  line is all that follows the lockup). Mirrored here so the
+                  sign-in screen reads the same as the page that sent them. */}
+              <p className="mt-3 text-sm leading-relaxed text-natural-muted">
+                {t('auth.leadLine')}
+              </p>
             </div>
 
             {/* One narrow column at every width (owner, November 20th 2026):

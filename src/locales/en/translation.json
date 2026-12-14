@@ -144,12 +144,13 @@
     "continueGoogle": "Continue with Google",
     "rememberedPassword": "Remembered your password?",
     "backToLogin": "Back to log in",
-    "freeNoCard": "Everything you need is free. No credit card required.",
+    "freeNoCard": "Free to use. No ads, no card needed. On iPhone, Android and the web.",
     "appStoreAlt": "Download on the App Store",
     "playAlt": "Get it on Google Play",
     "seeHowItWorks": "See how it works",
     "recaptcha": "This site is protected by reCAPTCHA and the Google <1>Privacy Policy</1> and <3>Terms of Service</3> apply.",
-    "noticesLine": "We will email you occasional notices about the app. You can opt out at any time in Settings."
+    "noticesLine": "We will email you occasional notices about the app. You can opt out at any time in Settings.",
+    "leadLine": "Share the costs of a home and keep your own money."
   },
   "legal": {
     "terms": "Terms of Service",
