@@ -144,12 +144,13 @@
     "continueGoogle": "Continuar con Google",
     "rememberedPassword": "¿Recordaste tu contraseña?",
     "backToLogin": "Volver a iniciar sesión",
-    "freeNoCard": "Todo lo que necesitas es gratis. No hace falta tarjeta.",
+    "freeNoCard": "Gratis. Sin anuncios y sin tarjeta. En iPhone, Android y la web.",
     "appStoreAlt": "Descárgalo en el App Store",
     "playAlt": "Disponible en Google Play",
     "seeHowItWorks": "Ver cómo funciona",
     "recaptcha": "Este sitio está protegido por reCAPTCHA y se aplican la <1>Política de privacidad</1> y los <3>Términos del servicio</3> de Google.",
-    "noticesLine": "Te enviaremos por correo avisos ocasionales sobre la app. Puedes darte de baja cuando quieras en Ajustes."
+    "noticesLine": "Te enviaremos por correo avisos ocasionales sobre la app. Puedes darte de baja cuando quieras en Ajustes.",
+    "leadLine": "Comparte los gastos de la casa y conserva tu propio dinero."
   },
   "legal": {
     "terms": "Términos del servicio",
