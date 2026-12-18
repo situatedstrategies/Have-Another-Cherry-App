@@ -544,15 +544,6 @@ export default function AuthScreen() {
               <p className="font-mono text-xs leading-relaxed text-natural-accent">
                 {t('auth.categoryLine')}
               </p>
-              {/* The marketing homepage's lead line (owner, December 16th 2026),
-                  word for word, so the sign-in screen and the site say the
-                  same thing. */}
-              <p className="mt-3 text-sm leading-relaxed text-natural-muted">
-                <Trans
-                  i18nKey="auth.lead"
-                  components={{ strong: <strong className="font-semibold text-natural-text" /> }}
-                />
-              </p>
             </div>
 
             {/* One narrow column at every width (owner, November 20th 2026):
